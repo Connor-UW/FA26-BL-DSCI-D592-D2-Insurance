@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "low_lens": 25,
+  "high_lens": 75,
+  "anomaly_fraction": 0.1,
+  "iqr_multiplier": 1.5,
+  "mad_threshold": 3.5,
+  "isolation_trees": 300,
+  "lof_neighbors": 20,
+  "stability_repeats": 30,
+  "subsample_fraction": 0.8,
+  "permutations": 1999,
+  "selection_min_coverage": 0.85,
+  "selection_max_lens_correlation": 0.8,
+  "selection_max_candidate_correlation": 0.85
+}
