@@ -1,0 +1,3423 @@
+{
+  "source_file": "/Users/kishore/Projects/D2/cleaning_outputs/full_20261106T003132_412931Z/full_cleaned.csv",
+  "source_sha256": "917c184a50f7e558c58aed8749eed4948e162e0ccd70b44ae47ad808014c9b29",
+  "rows": 507,
+  "original_columns": 158,
+  "final_columns": 197,
+  "added_columns": {
+    "derived_dmarc_policy_type": "Parsed DMARC p= policy. Blank means missing or unrecognized, not confirmed absence of DMARC.",
+    "derived_dmarc_none": "1 when parsed policy is none, otherwise 0. Blank when policy is unknown.",
+    "derived_dmarc_quarantine": "1 when parsed policy is quarantine, otherwise 0. Blank when policy is unknown.",
+    "derived_dmarc_reject": "1 when parsed policy is reject, otherwise 0. Blank when policy is unknown.",
+    "derived_rdp_exposure_observed": "1 when rdp_exposed_count is positive, 0 for an observed zero, blank for missing/invalid counts. Does not establish enterprise-wide security.",
+    "derived_smb_exposure_observed": "1 when smb_exposed_count is positive, 0 for an observed zero, blank for missing/invalid counts. Does not establish enterprise-wide security.",
+    "dq_missing_threat_scanned_at": "1 when threat_scanned_at is blank, otherwise 0. This checks availability, not correctness.",
+    "dq_missing_dmarc_policy": "1 when dmarc_policy is blank, otherwise 0. This checks availability, not correctness.",
+    "dq_missing_industry_description": "1 when industry_description is blank, otherwise 0. This checks availability, not correctness.",
+    "dq_missing_list_employee_count": "1 when list_employee_count is blank, otherwise 0. This checks availability, not correctness.",
+    "dq_missing_list_annual_revenue_usd": "1 when list_annual_revenue_usd is blank, otherwise 0. This checks availability, not correctness.",
+    "scaled_log1p_list_employee_count": "log(1 + list_employee_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_list_annual_revenue_usd": "log(1 + list_annual_revenue_usd), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_website_technology_count": "log(1 + website_technology_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_total_endpoints_scanned": "log(1 + total_endpoints_scanned), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_endpoint_count": "log(1 + endpoint_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_endpoints_with_cves": "log(1 + endpoints_with_cves), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_distinct_cve_count": "log(1 + distinct_cve_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_internetdb_cve_count": "log(1 + internetdb_cve_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_high_epss_cve_count": "log(1 + high_epss_cve_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_high_vulnerability_count": "log(1 + high_vulnerability_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_medium_vulnerability_count": "log(1 + medium_vulnerability_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_low_vulnerability_count": "log(1 + low_vulnerability_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_misconfiguration_medium": "log(1 + misconfiguration_medium), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_exposed_systems_info": "log(1 + exposed_systems_info), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_information_leakage_high": "log(1 + information_leakage_high), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_total_dangerous_ports": "log(1 + total_dangerous_ports), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_rdp_exposed_count": "log(1 + rdp_exposed_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_smb_exposed_count": "log(1 + smb_exposed_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_unprotected_web_endpoint_count": "log(1 + unprotected_web_endpoint_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_median_days_unpatched": "log(1 + median_days_unpatched), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_risk_flags_count": "log(1 + risk_flags_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_third_party_trackers": "log(1 + third_party_trackers), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_cookies": "log(1 + cookies), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_canvas_fingerprinters": "log(1 + canvas_fingerprinters), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_session_recorders": "log(1 + session_recorders), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_key_logging": "log(1 + key_logging), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_fb_pixel_events": "log(1 + fb_pixel_events), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score.",
+    "scaled_log1p_practice_area_count": "log(1 + practice_area_count), then subtract its valid-value mean and divide by its population standard deviation. Missing/ineligible values remain blank. An optional similarity feature, not a risk score."
+  },
+  "scaling_parameters": {
+    "scaled_log1p_list_employee_count": {
+      "source_column": "list_employee_count",
+      "valid_count": 492,
+      "log_mean": 2.3003934915894,
+      "log_population_std": 1.1205497499685626
+    },
+    "scaled_log1p_list_annual_revenue_usd": {
+      "source_column": "list_annual_revenue_usd",
+      "valid_count": 507,
+      "log_mean": 16.724211721125712,
+      "log_population_std": 0.42206727940310007
+    },
+    "scaled_log1p_website_technology_count": {
+      "source_column": "website_technology_count",
+      "valid_count": 507,
+      "log_mean": 1.8104211695338275,
+      "log_population_std": 0.7430706370807256
+    },
+    "scaled_log1p_total_endpoints_scanned": {
+      "source_column": "total_endpoints_scanned",
+      "valid_count": 504,
+      "log_mean": 2.0425737075883394,
+      "log_population_std": 0.6698977842223937
+    },
+    "scaled_log1p_endpoint_count": {
+      "source_column": "endpoint_count",
+      "valid_count": 498,
+      "log_mean": 2.0671830293665123,
+      "log_population_std": 0.6350573616549987
+    },
+    "scaled_log1p_endpoints_with_cves": {
+      "source_column": "endpoints_with_cves",
+      "valid_count": 498,
+      "log_mean": 0.15822643282309107,
+      "log_population_std": 0.30614365641944924
+    },
+    "scaled_log1p_distinct_cve_count": {
+      "source_column": "distinct_cve_count",
+      "valid_count": 498,
+      "log_mean": 0.5946409802707243,
+      "log_population_std": 1.2381423123889541
+    },
+    "scaled_log1p_internetdb_cve_count": {
+      "source_column": "internetdb_cve_count",
+      "valid_count": 504,
+      "log_mean": 0.5944994359846968,
+      "log_population_std": 1.2389359627101855
+    },
+    "scaled_log1p_high_epss_cve_count": {
+      "source_column": "high_epss_cve_count",
+      "valid_count": 504,
+      "log_mean": 0.3046344087073188,
+      "log_population_std": 0.7098947147057614
+    },
+    "scaled_log1p_high_vulnerability_count": {
+      "source_column": "high_vulnerability_count",
+      "valid_count": 504,
+      "log_mean": 0.0035550783119604264,
+      "log_population_std": 0.057752759322203265
+    },
+    "scaled_log1p_medium_vulnerability_count": {
+      "source_column": "medium_vulnerability_count",
+      "valid_count": 504,
+      "log_mean": 2.5481941644608197,
+      "log_population_std": 1.6612021848361933
+    },
+    "scaled_log1p_low_vulnerability_count": {
+      "source_column": "low_vulnerability_count",
+      "valid_count": 504,
+      "log_mean": 0.581379332385487,
+      "log_population_std": 0.6964604941419346
+    },
+    "scaled_log1p_misconfiguration_medium": {
+      "source_column": "misconfiguration_medium",
+      "valid_count": 504,
+      "log_mean": 2.5481941644608197,
+      "log_population_std": 1.6612021848361933
+    },
+    "scaled_log1p_exposed_systems_info": {
+      "source_column": "exposed_systems_info",
+      "valid_count": 504,
+      "log_mean": 1.7360915189643413,
+      "log_population_std": 1.198028905587001
+    },
+    "scaled_log1p_information_leakage_high": {
+      "source_column": "information_leakage_high",
+      "valid_count": 504,
+      "log_mean": 0.0035550783119604264,
+      "log_population_std": 0.057752759322203265
+    },
+    "scaled_log1p_total_dangerous_ports": {
+      "source_column": "total_dangerous_ports",
+      "valid_count": 504,
+      "log_mean": 1.398170514126621,
+      "log_population_std": 0.9606670671395016
+    },
+    "scaled_log1p_rdp_exposed_count": {
+      "source_column": "rdp_exposed_count",
+      "valid_count": 504,
+      "log_mean": 0.014429361890019933,
+      "log_population_std": 0.12803787374341297
+    },
+    "scaled_log1p_smb_exposed_count": {
+      "source_column": "smb_exposed_count",
+      "valid_count": 504,
+      "log_mean": 0.06663252417042873,
+      "log_population_std": 0.31159944005101164
+    },
+    "scaled_log1p_unprotected_web_endpoint_count": {
+      "source_column": "unprotected_web_endpoint_count",
+      "valid_count": 504,
+      "log_mean": 0.832441400572109,
+      "log_population_std": 0.7341256085872341
+    },
+    "scaled_log1p_median_days_unpatched": {
+      "source_column": "median_days_unpatched",
+      "valid_count": 504,
+      "log_mean": 1.4550599045565409,
+      "log_population_std": 2.8458827462742744
+    },
+    "scaled_log1p_risk_flags_count": {
+      "source_column": "risk_flags_count",
+      "valid_count": 504,
+      "log_mean": 1.0760132650098593,
+      "log_population_std": 0.35200559481524357
+    },
+    "scaled_log1p_third_party_trackers": {
+      "source_column": "third_party_trackers",
+      "valid_count": 433,
+      "log_mean": 3.4051426596346652,
+      "log_population_std": 1.8748067251417333
+    },
+    "scaled_log1p_cookies": {
+      "source_column": "cookies",
+      "valid_count": 433,
+      "log_mean": 1.64868205499873,
+      "log_population_std": 0.9945764638747485
+    },
+    "scaled_log1p_canvas_fingerprinters": {
+      "source_column": "canvas_fingerprinters",
+      "valid_count": 433,
+      "log_mean": 0.022955257734762122,
+      "log_population_std": 0.1396403601091768
+    },
+    "scaled_log1p_session_recorders": {
+      "source_column": "session_recorders",
+      "valid_count": 433,
+      "log_mean": 0.033891460371351115,
+      "log_population_std": 0.1898326830056719
+    },
+    "scaled_log1p_key_logging": {
+      "source_column": "key_logging",
+      "valid_count": 433,
+      "log_mean": 0.08706562276338345,
+      "log_population_std": 0.4854730813977106
+    },
+    "scaled_log1p_fb_pixel_events": {
+      "source_column": "fb_pixel_events",
+      "valid_count": 433,
+      "log_mean": 0.35975348035128346,
+      "log_population_std": 0.8855233492101151
+    },
+    "scaled_log1p_practice_area_count": {
+      "source_column": "practice_area_count",
+      "valid_count": 382,
+      "log_mean": 1.439319681360229,
+      "log_population_std": 0.5639845219758212
+    }
+  },
+  "column_decisions": [
+    {
+      "column": "list_employee_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 492
+    },
+    {
+      "column": "list_annual_revenue_usd",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 507
+    },
+    {
+      "column": "website_technology_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 507
+    },
+    {
+      "column": "domain_age_days",
+      "action": "No scaled column added",
+      "reason": "Insufficient valid variation",
+      "valid_count": 0
+    },
+    {
+      "column": "total_endpoints_scanned",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "endpoint_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 498
+    },
+    {
+      "column": "endpoints_with_cves",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 498
+    },
+    {
+      "column": "distinct_cve_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 498
+    },
+    {
+      "column": "internetdb_cve_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "high_epss_cve_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "high_vulnerability_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "medium_vulnerability_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "low_vulnerability_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "misconfiguration_medium",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "exposed_systems_info",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "information_leakage_high",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "total_dangerous_ports",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "rdp_exposed_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "smb_exposed_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "unprotected_web_endpoint_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "median_days_unpatched",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "risk_flags_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 504
+    },
+    {
+      "column": "third_party_trackers",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 433
+    },
+    {
+      "column": "cookies",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 433
+    },
+    {
+      "column": "canvas_fingerprinters",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 433
+    },
+    {
+      "column": "session_recorders",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 433
+    },
+    {
+      "column": "key_logging",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 433
+    },
+    {
+      "column": "fb_pixel_events",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 433
+    },
+    {
+      "column": "practice_area_count",
+      "action": "Scaled column added",
+      "reason": "Valid nonnegative measurements with variation",
+      "valid_count": 382
+    }
+  ],
+  "placeholder_candidates": [
+    "breach_count",
+    "cisa_kev_count",
+    "credential_exposure_count",
+    "critical_vulnerability_count",
+    "encryption_weakness_high",
+    "enrichment_completeness",
+    "exposed_systems_critical",
+    "exposed_systems_high",
+    "greynoise_malicious_count",
+    "loss_claim_count_5yr",
+    "loss_total_incurred_3yr",
+    "misconfiguration_critical",
+    "misconfiguration_high",
+    "pages_crawled",
+    "pages_discovered",
+    "ransomware_associated_cve_count",
+    "shadow_it_endpoint_count",
+    "social_profile_count",
+    "spamhaus_listed_count",
+    "ssl_certificate_count",
+    "vulnerable_software_critical",
+    "vulnerable_software_high"
+  ],
+  "review_items": [
+    {
+      "organization_id": "144a79f8-d09d-4147-85ea-0ee6760e8335",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "1c387d15-aaab-4945-a4b5-4a2298aed073",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "22c05598-52f2-424b-93fb-98320081c83a",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "2820f777-e451-49bb-a82e-02782ebd3109",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "40162754-eea6-42a4-8d4c-401415981ace",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "5423594f-a4a0-4dc1-a7a3-b1e50a95d99c",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "56b02a35-257f-4c92-b2da-8d25316189f3",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "8515ef28-66ca-4399-a81e-d296b1e82361",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "8c484e6b-3224-49c3-9622-f9b0d22fcef0",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "af615897-3afc-4b8d-8e1b-6614033f25f3",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "b3073fb8-89a1-4918-88e0-af0c05a16b00",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "b9f6bd4b-503a-4ff1-9cd8-de1589d88153",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "d9d6cd51-60d8-4bac-8d4d-a899d499cfa4",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "ec4c2a5d-5a60-4a7d-8ac8-9787f8b76893",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "f4aa8138-083e-4a2e-aa4e-5e22ab8d0047",
+      "column": "list_employee_count",
+      "reason": "Zero employee estimate: omitted from derived scaling",
+      "source_value": "0.0"
+    },
+    {
+      "organization_id": "0023dd59-f7bd-44f1-90ca-899c43aa0a9c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9259.314085319143"
+    },
+    {
+      "organization_id": "01880d1f-ad3c-4593-8294-308eb1ab6ce9",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4388.187323734121"
+    },
+    {
+      "organization_id": "018ad692-4e7b-4ec6-9d0e-64663ca40669",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9729.29681222368"
+    },
+    {
+      "organization_id": "01b7c15a-c406-4a2b-bcb5-3eebf625a1b3",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7860.423480341123"
+    },
+    {
+      "organization_id": "020d256e-c88a-4fb9-9ac5-b58be2f11f0f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6264.229346335324"
+    },
+    {
+      "organization_id": "023738c0-33c2-4914-8228-42630b13a34a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7871.2531716164"
+    },
+    {
+      "organization_id": "03484831-4132-4d0e-a3f1-fe0fb8bfc231",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8628.040109917558"
+    },
+    {
+      "organization_id": "035ded38-6eb1-472d-9bb5-29f7f40480fd",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5956.253941316447"
+    },
+    {
+      "organization_id": "06ac705f-30ac-4f60-a7c3-7654eb8bda50",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4699.253732605127"
+    },
+    {
+      "organization_id": "06b2c5b7-0485-49cd-8896-d17d51da45e1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7412.211505004595"
+    },
+    {
+      "organization_id": "06d01bbc-285c-48f5-bb75-c459390f080c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10101.059307520474"
+    },
+    {
+      "organization_id": "078703fc-b450-4f2f-868d-facb7d0a6fa6",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8786.998385714409"
+    },
+    {
+      "organization_id": "08044039-0dc4-4715-bba4-f810f838d607",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3711.9557998518058"
+    },
+    {
+      "organization_id": "08906f68-66de-4248-9a56-95b8063dc292",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9045.357034860892"
+    },
+    {
+      "organization_id": "08a1cebf-5940-4763-b0b1-e8ebbdf4c880",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "1175.3997129804745"
+    },
+    {
+      "organization_id": "092713fe-87f7-41a5-96da-868cc7a26313",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9013.646615453485"
+    },
+    {
+      "organization_id": "09664d19-9548-44d6-8e32-f249f85fd739",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4566.358255335602"
+    },
+    {
+      "organization_id": "0a0450a0-fc6c-4cd0-983b-fc6e8230107d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9325.271518516678"
+    },
+    {
+      "organization_id": "0a282fd3-fd6d-4f43-9dd8-ec532ef384e4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4910.296634125092"
+    },
+    {
+      "organization_id": "0a42fed6-75a4-423a-9346-71649288fa80",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7013.253274976111"
+    },
+    {
+      "organization_id": "0ab3f9ec-de94-4f60-907d-7d51458a9e55",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5244.187608140393"
+    },
+    {
+      "organization_id": "0ad56480-3136-4900-8f73-78792ca3469a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2473.4244413434376"
+    },
+    {
+      "organization_id": "0cdee4d9-cdba-48e3-8e4b-42792a65acd7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7289.381518283576"
+    },
+    {
+      "organization_id": "0cf2e31f-2eeb-48d4-a0a3-86e9ef420641",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5255.2293530465395"
+    },
+    {
+      "organization_id": "0db38abe-59c2-4ceb-81a3-6c102244a5aa",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3311.2302684140855"
+    },
+    {
+      "organization_id": "0e8f05be-c9e7-4d1d-a7c0-12396e2220cb",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "855.4001823633101"
+    },
+    {
+      "organization_id": "0f0af88f-dc88-4f5c-8ed5-917707a875f8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10254.253912613207"
+    },
+    {
+      "organization_id": "0f0d0efe-47f0-4e5c-b4f2-7ffbd62151d2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4604.015452808646"
+    },
+    {
+      "organization_id": "0fac9bb6-3f88-40e6-a01b-602de5eb8588",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6371.382398034988"
+    },
+    {
+      "organization_id": "102bdba8-989c-482d-91fc-feecfebdd1d4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8102.040271460799"
+    },
+    {
+      "organization_id": "1048e624-061b-42d8-8e09-e986a53916a5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8566.357367395822"
+    },
+    {
+      "organization_id": "10a424be-66ec-4750-9a5f-95f3acc2c9fc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6273.059617284849"
+    },
+    {
+      "organization_id": "10f0a8b3-ec04-44c6-9f7c-cac76797e06e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10543.296621885069"
+    },
+    {
+      "organization_id": "1198cd0b-1ae1-4e6f-9ebe-040cfb448df2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5755.0408197358565"
+    },
+    {
+      "organization_id": "128e5415-c756-459d-bbf3-f1734020d84d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6751.0829580929285"
+    },
+    {
+      "organization_id": "13320d97-45a8-428e-aead-a8753af4cfc7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9162.168535703113"
+    },
+    {
+      "organization_id": "1381856d-6d32-4cb6-b276-7aab65b06196",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7883.955025709965"
+    },
+    {
+      "organization_id": "13c9af5f-d598-4a39-9d62-e2241e2b0387",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "349.3566484618634"
+    },
+    {
+      "organization_id": "13cb42ad-88a1-4d4c-b232-be3fcc25fbc1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6037.399061170938"
+    },
+    {
+      "organization_id": "1409830c-04d8-4679-a377-29148bc788e3",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8110.314700548889"
+    },
+    {
+      "organization_id": "144a79f8-d09d-4147-85ea-0ee6760e8335",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6184.083141837442"
+    },
+    {
+      "organization_id": "150aa814-9d5d-4b46-a2ab-38a6dceb0e65",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7503.315230701377"
+    },
+    {
+      "organization_id": "151d725e-192b-4dec-8af5-049cf8347e7b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10597.058518333542"
+    },
+    {
+      "organization_id": "156ceb11-5f29-4f4c-9129-88185007d731",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8808.315035672176"
+    },
+    {
+      "organization_id": "1581b560-b82e-49ee-adde-e3b282134385",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "111.18629625412036"
+    },
+    {
+      "organization_id": "15baa750-6bf4-4de4-b05b-e4e161953d24",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10303.21166161323"
+    },
+    {
+      "organization_id": "15c78ac1-5c81-48a3-806e-b26f4e770e3d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6472.228530054687"
+    },
+    {
+      "organization_id": "15d29fe4-5f8d-4837-9b74-8d7094679057",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "193.82126283457177"
+    },
+    {
+      "organization_id": "16622954-bf5d-4f90-9dfc-4d8436aae4af",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4458.995856156945"
+    },
+    {
+      "organization_id": "1701d165-a12c-4e34-a194-13188151846a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4459.2720909123145"
+    },
+    {
+      "organization_id": "17660a20-6b8c-456a-9889-9f5377c5f8f5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7847.958518422847"
+    },
+    {
+      "organization_id": "17f5773d-477a-47a9-9b4f-e012272f4503",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2955.1688737325812"
+    },
+    {
+      "organization_id": "18068c44-f918-4cf1-b23c-fd32b8ff8cd0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5619.0167266037615"
+    },
+    {
+      "organization_id": "18f192eb-8661-468a-a086-f6f3020749ec",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6847.865219511632"
+    },
+    {
+      "organization_id": "19dd5161-dbde-43a7-b39f-d3e6d2be7ce4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6751.040017942651"
+    },
+    {
+      "organization_id": "1a1e17dd-71a5-491a-a338-735873bdb386",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9479.357989918113"
+    },
+    {
+      "organization_id": "1a7b3dbf-a04b-449b-a390-b741d70796ed",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6986.863758480058"
+    },
+    {
+      "organization_id": "1b642a45-885e-4059-9292-4d42ccc205ad",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8381.998355928878"
+    },
+    {
+      "organization_id": "1ba7b6c7-5850-4c3d-ab8d-561d224ef96f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8854.041121163125"
+    },
+    {
+      "organization_id": "1c1b4569-ae2f-4ffb-b166-d7d3228f897a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9848.18630227765"
+    },
+    {
+      "organization_id": "1c387d15-aaab-4945-a4b5-4a2298aed073",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8399.125182148577"
+    },
+    {
+      "organization_id": "1c677a0f-e6db-4326-8ec3-e2b1f3a62a9d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8050.2716158683215"
+    },
+    {
+      "organization_id": "1d317650-17ca-43d2-a44f-d4ada09bcac4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10715.016741973554"
+    },
+    {
+      "organization_id": "1dbfcd46-32da-43b8-8dc5-60774f216e49",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10160.646002232928"
+    },
+    {
+      "organization_id": "1e64321b-86e3-48ed-a3eb-cc730f8d5306",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3782.040493937118"
+    },
+    {
+      "organization_id": "1ea3e02c-3ca1-4839-b996-75c65061e29e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9299.083858488924"
+    },
+    {
+      "organization_id": "1f791b10-16bf-4569-8776-177ffc811608",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6400.998022090879"
+    },
+    {
+      "organization_id": "1fa2f6d8-6882-49cb-a826-3e32cf63634d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6532.296960292801"
+    },
+    {
+      "organization_id": "204bd699-8dfb-4a03-aa48-89eada9b314e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9809.339243714792"
+    },
+    {
+      "organization_id": "214607da-96a2-40dc-90fc-eec2d55fea0a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9876.955591376447"
+    },
+    {
+      "organization_id": "21b0a714-68c7-48cf-9d30-16c4687271af",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10369.424129040879"
+    },
+    {
+      "organization_id": "21f81eb6-eb32-4a38-a21c-7a718cff904b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6327.99548330559"
+    },
+    {
+      "organization_id": "22717b4f-4c96-4f63-bb4d-d9a865470db5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7536.314440907998"
+    },
+    {
+      "organization_id": "22a094b1-8ac5-4dea-85cf-eefe44c9895b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9568.168527092454"
+    },
+    {
+      "organization_id": "22c05598-52f2-424b-93fb-98320081c83a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6417.1856643998035"
+    },
+    {
+      "organization_id": "22c8b439-ab39-4398-9b65-7df01ec58f74",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6637.145013256875"
+    },
+    {
+      "organization_id": "22c95d31-d183-4449-b91e-2e6d94a6dd03",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6414.425195593657"
+    },
+    {
+      "organization_id": "22e39325-9522-4819-a87a-2467208ceb60",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5857.059018695047"
+    },
+    {
+      "organization_id": "231efdf2-7f3c-41db-831f-38a78099c26a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9418.210978082478"
+    },
+    {
+      "organization_id": "2344183c-6e2f-4b4c-8857-875711ed002d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8907.357454806724"
+    },
+    {
+      "organization_id": "258acf6c-51e0-4808-8e16-dcdce9915b8d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8870.230139273044"
+    },
+    {
+      "organization_id": "25d76808-5a4f-49cd-8bc9-2168719386c8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6251.272490962072"
+    },
+    {
+      "organization_id": "25d99934-beea-44e6-92a7-a626fbb44d4d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9584.997402165938"
+    },
+    {
+      "organization_id": "26763be4-4ccb-4c45-ac1c-f8285e4af1a7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10736.016706783785"
+    },
+    {
+      "organization_id": "26bfd1c2-345e-484f-a930-f01df721a312",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8169.229250182037"
+    },
+    {
+      "organization_id": "27818f91-700c-4ce4-85db-ec613715517a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10646.2117974122"
+    },
+    {
+      "organization_id": "27ad3d7e-60dc-4de4-9e29-e76aac65d61e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4500.016704604422"
+    },
+    {
+      "organization_id": "2820f777-e451-49bb-a82e-02782ebd3109",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9215.340069512858"
+    },
+    {
+      "organization_id": "28a8eaf0-592a-439a-95a9-c14d41cd3374",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10042.314200661795"
+    },
+    {
+      "organization_id": "28f67c32-18ab-4d53-a7c7-7937be592036",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2877.357322253449"
+    },
+    {
+      "organization_id": "2988dc83-04fb-4117-9411-60b32f3e14e7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "503.05835711027777"
+    },
+    {
+      "organization_id": "2a201888-99b8-4921-a9e8-9f6930617345",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10033.211552188981"
+    },
+    {
+      "organization_id": "2af3fc0a-15c8-461d-bad1-88d9dbd0f9ac",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8746.08275172743"
+    },
+    {
+      "organization_id": "2b0316a8-262a-42e7-b82c-92fac57f3070",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6113.1677534949185"
+    },
+    {
+      "organization_id": "2b8419c7-90d8-4558-8e9f-d0b529b406f2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8974.040715811678"
+    },
+    {
+      "organization_id": "2bfc9af9-c6e2-41ef-b9d4-4ef86d57b53b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "1378.31472864272"
+    },
+    {
+      "organization_id": "2c1abecb-c2bf-4a84-9059-ca38d8b6bc60",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5003.229331080405"
+    },
+    {
+      "organization_id": "2cbca686-6722-4d2d-ad76-7f32c53f212f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10712.997395673738"
+    },
+    {
+      "organization_id": "2cdbd3c4-08a3-411c-894c-01760f0180fd",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7854.357936816389"
+    },
+    {
+      "organization_id": "2d7b7cb8-0c1b-4d12-8e84-ba62d5c6b29e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5319.296349065012"
+    },
+    {
+      "organization_id": "2d9c25a5-96c1-46f7-a2d8-ae4c2cc698ae",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5062.040872299745"
+    },
+    {
+      "organization_id": "2e4f1d4a-212f-45cb-9f16-db38e8775b5f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "114.33844763967592"
+    },
+    {
+      "organization_id": "2e5b61c4-182f-487b-b2c6-bf9d124bd6d8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8295.955683481898"
+    },
+    {
+      "organization_id": "2eae598f-e7bc-4b8e-84a0-e8387812ac55",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11417.144229201782"
+    },
+    {
+      "organization_id": "2fbbb3c5-ec8b-474b-9682-229f89bd57cc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10743.058387895531"
+    },
+    {
+      "organization_id": "2ffdb243-58c5-4096-83e6-994610e74819",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6699.100969594791"
+    },
+    {
+      "organization_id": "3034a4ae-3466-41e4-a024-b115d1077aee",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10383.211559722731"
+    },
+    {
+      "organization_id": "30e3b7c6-692c-47a1-b8a8-31f281989bb0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9920.253892004965"
+    },
+    {
+      "organization_id": "31f45c25-57a9-476e-9f37-df1128e1af73",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9632.168254758692"
+    },
+    {
+      "organization_id": "3246e2e2-f834-4524-b54a-96bf6d38e1c9",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10926.99738801802"
+    },
+    {
+      "organization_id": "333e3926-62d6-4f17-baae-0d13bc8ac287",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8282.1689089928"
+    },
+    {
+      "organization_id": "33abedc9-e38f-401b-875a-eded719b1a2d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9975.315909234005"
+    },
+    {
+      "organization_id": "34850d28-3fdc-47c3-b1e2-9ac9078a1d6c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9732.382394237477"
+    },
+    {
+      "organization_id": "3511c7ed-1289-4c37-974e-c5ccf38ad303",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11093.382017833368"
+    },
+    {
+      "organization_id": "3598cc4a-b8d3-4a96-8a70-eaa7871c9917",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5024.101459359433"
+    },
+    {
+      "organization_id": "365ee2ed-b74a-4734-bf15-e23eb49a8f3e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10387.253230065602"
+    },
+    {
+      "organization_id": "36c8feea-9137-4562-b90c-239fa2d11629",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8282.639969491238"
+    },
+    {
+      "organization_id": "39b74d7f-0be2-467b-bfd7-060625c7aead",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5719.821584312442"
+    },
+    {
+      "organization_id": "3be83af9-c4f8-461c-93aa-6e519361b6d4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10011.04079072772"
+    },
+    {
+      "organization_id": "3cb1571a-30d7-4bea-978c-83e5be9f6560",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9849.949782787651"
+    },
+    {
+      "organization_id": "3cc664a9-f165-4c79-a655-abfae0c45ab7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "252.16915581753472"
+    },
+    {
+      "organization_id": "3dc4cdd2-187b-47db-a9d7-b27de05dc0c6",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8567.168900942605"
+    },
+    {
+      "organization_id": "3dcbfbfc-4ca6-472f-bd79-42280517751d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4038.955111860613"
+    },
+    {
+      "organization_id": "3df891cd-0c0e-4ee9-8898-dd89f892f4de",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8445.210572209746"
+    },
+    {
+      "organization_id": "3f0c195b-e6b2-4191-8f8a-8986e93ca368",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8191.425558219618"
+    },
+    {
+      "organization_id": "3f84424d-aba4-4d2c-a308-764a9d1e985f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9883.083614563415"
+    },
+    {
+      "organization_id": "3f8918b5-302d-4372-b81e-783949fc09b7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7461.058465200313"
+    },
+    {
+      "organization_id": "40162754-eea6-42a4-8d4c-401415981ace",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6397.296114185451"
+    },
+    {
+      "organization_id": "407edd27-eb85-44bf-bd77-b23a8b8c168d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9882.42457517007"
+    },
+    {
+      "organization_id": "40b612af-7e96-4754-80d7-cc0c6ddf5067",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7199.082732693171"
+    },
+    {
+      "organization_id": "41d10208-8bfa-483b-a31f-e6fb250b616d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10254.31540087846"
+    },
+    {
+      "organization_id": "42529319-b006-4395-856f-cbc5dfd21523",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5041.016462751736"
+    },
+    {
+      "organization_id": "42685e84-9a82-4930-91fe-4f387fb7f1f7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9848.144648686099"
+    },
+    {
+      "organization_id": "42d1be0b-902a-40c7-8e44-ab81ecb6f09c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9851.383036834746"
+    },
+    {
+      "organization_id": "430d44d8-2233-41e2-85f7-eff08fbe573f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8106.313912675243"
+    },
+    {
+      "organization_id": "43c8ebf0-f54e-49c8-af81-f1364b44258e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4906.425305761435"
+    },
+    {
+      "organization_id": "43d6d0e7-f455-4d67-8d03-6ecf6579bc3b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8958.272347946957"
+    },
+    {
+      "organization_id": "43e5775f-7e41-4ed0-bccd-2092316f0d0f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7856.12648646206"
+    },
+    {
+      "organization_id": "444f1ed0-04ab-4925-af71-7fad03e8aab4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9906.33832272801"
+    },
+    {
+      "organization_id": "44521aa2-67a7-4d46-b5fc-1e5870354736",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7095.229620691829"
+    },
+    {
+      "organization_id": "44bbbfe8-02ae-4839-b317-4e33d578dce1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9687.423529651667"
+    },
+    {
+      "organization_id": "44d1ff78-4716-4e65-9bc3-9c92090f6927",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6925.2534014435305"
+    },
+    {
+      "organization_id": "452b992d-ada2-4dc8-981a-538deaeae025",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10611.955388247708"
+    },
+    {
+      "organization_id": "45f5f77f-07da-443a-b383-c4009e20d28c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7948.424463155822"
+    },
+    {
+      "organization_id": "4664ddc9-a1ac-461e-a75f-822037d66d1d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10204.315077487257"
+    },
+    {
+      "organization_id": "48a809af-2655-4d3c-ac2d-ae426c114524",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9883.998154049688"
+    },
+    {
+      "organization_id": "4940ef2c-78ce-4761-8849-41b8072c8508",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8325.041395088496"
+    },
+    {
+      "organization_id": "4a7bfb54-1866-4a8d-8a22-2529e25c142f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7008.144299826366"
+    },
+    {
+      "organization_id": "4b0d6c19-54e6-4a67-a23b-d9002c23718c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6014.229480962674"
+    },
+    {
+      "organization_id": "4c462e91-d6db-468c-9879-e9b72b440e07",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10214.272557421562"
+    },
+    {
+      "organization_id": "4c8a8251-3e84-4f01-b06e-88b270ef496f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10116.381851835822"
+    },
+    {
+      "organization_id": "4c9ddfb5-b09f-4a25-90ee-dcfc1eb4dc59",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9964.168442745382"
+    },
+    {
+      "organization_id": "4d5a197c-fb79-48d5-a1a5-2850a6f40ece",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8688.955633559919"
+    },
+    {
+      "organization_id": "4dd0b114-312c-4e8c-bbe7-93646f257880",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9012.040890419434"
+    },
+    {
+      "organization_id": "4e1e4510-3adc-4051-9854-392b9b0a493b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8884.229032418241"
+    },
+    {
+      "organization_id": "4e5f6f84-454d-4b86-a2b2-3a972b5779b0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10434.339277615312"
+    },
+    {
+      "organization_id": "4ef8cca4-8a0c-44ed-b594-458e51382a67",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6642.186266079225"
+    },
+    {
+      "organization_id": "4ffaef5f-8f2e-4941-8b61-c0e4b2a01846",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7469.126390131053"
+    },
+    {
+      "organization_id": "501132dd-414e-40fd-b74f-ad8e0c1d840e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6188.338548623588"
+    },
+    {
+      "organization_id": "50e62db2-3756-4623-8373-4bdcc9819af1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8046.168938456111"
+    },
+    {
+      "organization_id": "5149b5c7-b67b-4a91-a535-eb4225fb7802",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3065.1686215027084"
+    },
+    {
+      "organization_id": "51d5dd21-3a0e-46f9-ba1f-9db08688f634",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8910.143794477557"
+    },
+    {
+      "organization_id": "52b35481-fa45-4d3d-9e82-4628f0dcec01",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8036.1869874801505"
+    },
+    {
+      "organization_id": "53056666-08f1-468a-8129-1e65cefb5466",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5627.4246673515045"
+    },
+    {
+      "organization_id": "530f6d3a-038b-422d-8ce3-9735aecbae02",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "1735.2729719081365"
+    },
+    {
+      "organization_id": "536cb476-2757-4d26-b0f5-5170149c2acb",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8223.296856468553"
+    },
+    {
+      "organization_id": "5402dcdf-52f3-4f12-90eb-749e3b9b98de",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9144.144751989768"
+    },
+    {
+      "organization_id": "5414f179-1f3a-422c-b15f-7cf8254b8430",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10530.955034638357"
+    },
+    {
+      "organization_id": "5423594f-a4a0-4dc1-a7a3-b1e50a95d99c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9682.39953266662"
+    },
+    {
+      "organization_id": "54e797fe-a094-4369-b802-30052fc97537",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11137.058608363113"
+    },
+    {
+      "organization_id": "54f6ca4f-2f06-4893-95b9-d79497b1101f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "158.95461685322917"
+    },
+    {
+      "organization_id": "55e681ea-f7d1-485e-a2e6-82ebc2fd56fc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8846.168100800984"
+    },
+    {
+      "organization_id": "56a22947-56fb-4492-a548-f78ce2d8ea89",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9073.400403583912"
+    },
+    {
+      "organization_id": "56a32792-c1e3-424e-976d-d4ec1cf8e88f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4551.015825496817"
+    },
+    {
+      "organization_id": "56b02a35-257f-4c92-b2da-8d25316189f3",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6443.296098109225"
+    },
+    {
+      "organization_id": "56ea8403-ed38-4059-ae0c-a3adc413a78f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10220.31488379905"
+    },
+    {
+      "organization_id": "574776df-026d-47ca-9362-b5232ece98db",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8574.271480182106"
+    },
+    {
+      "organization_id": "5760e6f0-02e7-4da8-b37c-3c528ce8506b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10719.083602862765"
+    },
+    {
+      "organization_id": "57951055-ce01-4da9-8975-a130b5939736",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8569.040135137222"
+    },
+    {
+      "organization_id": "57963bff-095e-4410-af0b-0bafa7e29ab5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9506.339836057974"
+    },
+    {
+      "organization_id": "5840943c-63f6-423c-be67-c76569637768",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2327.1266675244215"
+    },
+    {
+      "organization_id": "58c5d341-4b1a-4190-b80a-1f890c0f9c53",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9368.126812214641"
+    },
+    {
+      "organization_id": "58c69aea-33ae-4959-bf7b-0cb248619190",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7919.102277274792"
+    },
+    {
+      "organization_id": "58f0397c-819c-410c-8920-9e4515ce5a4f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8713.997953246297"
+    },
+    {
+      "organization_id": "5995933c-d7c7-42b8-be01-e671dff1dad5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10074.101872765752"
+    },
+    {
+      "organization_id": "59c2a316-c190-48e5-a135-a9228ef7a663",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6090.8645807244675"
+    },
+    {
+      "organization_id": "59e166b8-b588-4285-9867-7a506c160540",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8197.058966182998"
+    },
+    {
+      "organization_id": "5a89bee6-3d8f-4a81-a5e7-6d73a1a59090",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7738.101415592755"
+    },
+    {
+      "organization_id": "5cb1599a-455c-4da8-9fae-65293d81dc66",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8968.382477989282"
+    },
+    {
+      "organization_id": "5cfbf3ec-f54e-4e17-b5ae-d7b41143f01e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8315.101377747535"
+    },
+    {
+      "organization_id": "5ddf0e10-991f-4761-9c8b-b8cf0bd0959f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9686.314517947234"
+    },
+    {
+      "organization_id": "5e5f1208-c35f-4052-bbce-a9bef6e43b93",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9305.016946612268"
+    },
+    {
+      "organization_id": "5fff6444-20f3-4b4b-ba4a-3bc6a231719d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10050.059622274051"
+    },
+    {
+      "organization_id": "60522a14-8f0d-4bd6-bedc-6a0ea471d76e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11088.3822219172"
+    },
+    {
+      "organization_id": "609cbc2e-4eb9-4a98-8b8d-d27c30a0fe78",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11252.211762362338"
+    },
+    {
+      "organization_id": "6103649f-c11d-4b4f-8ec8-a20f032c57c2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6965.082998950208"
+    },
+    {
+      "organization_id": "61d193ba-b88f-4769-9733-d3e346a0c623",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10869.144209133867"
+    },
+    {
+      "organization_id": "6222b4a9-dc05-4081-94b0-7fa85537f151",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3360.040626432442"
+    },
+    {
+      "organization_id": "6238bcac-927e-4190-aa38-09eca3966c55",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5621.997525958368"
+    },
+    {
+      "organization_id": "6249e2f8-7be8-496d-a25c-8e82d82f5961",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8868.128257028566"
+    },
+    {
+      "organization_id": "6284cb6b-6fbd-4e45-8ce0-0493ea3dfe5a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3835.955118762419"
+    },
+    {
+      "organization_id": "6300dc82-b270-406d-8cd1-bf3db95290d1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9645.955733230614"
+    },
+    {
+      "organization_id": "63694e5b-ef8f-4e89-9b03-e1e5c242c070",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9502.144034899746"
+    },
+    {
+      "organization_id": "63fc57cf-f2ef-4ef0-884a-6f82e9e7d8cc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10131.254341234908"
+    },
+    {
+      "organization_id": "64664745-1352-458c-bcbf-4f2acbedffdc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11015.639147305243"
+    },
+    {
+      "organization_id": "6481f43d-f5a3-4700-91f5-9e5678e2b345",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7470.1443244869215"
+    },
+    {
+      "organization_id": "65646ca8-5f8c-4a26-8d5e-ddb6a3adef6e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9885.425129855741"
+    },
+    {
+      "organization_id": "663b003e-a9fd-4eb9-8d2c-fab4dadea881",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "212.35789758510415"
+    },
+    {
+      "organization_id": "6748b43f-24cd-400f-9f1a-de0dbbf57e36",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7877.125583926077"
+    },
+    {
+      "organization_id": "67cf250a-5e00-4cfd-ace0-f167496a0b7b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5672.0161350642475"
+    },
+    {
+      "organization_id": "686d371f-48fa-40a9-995c-51f7d2e6f92a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9658.186889952152"
+    },
+    {
+      "organization_id": "68cefd1a-7054-4cfe-81be-9cedc7146dbd",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10033.998106284282"
+    },
+    {
+      "organization_id": "68d189fd-ecf6-4d43-8c3a-629c8c4aae9f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8041.229941302095"
+    },
+    {
+      "organization_id": "697627b4-b1df-47de-a41f-9105b9854ab7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10240.14459376456"
+    },
+    {
+      "organization_id": "69aacbc5-6b2a-4b47-b59b-8d3037d44bb4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9309.14416366154"
+    },
+    {
+      "organization_id": "6b34e9f9-c755-435d-8324-eb7d9c0972fe",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6935.996868779352"
+    },
+    {
+      "organization_id": "6b54fef8-a3c5-4f69-afaf-8a2321d71233",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11059.381550916505"
+    },
+    {
+      "organization_id": "6ba77d02-37de-4430-8b52-0cee57645bdb",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9694.254421699745"
+    },
+    {
+      "organization_id": "6c5be0f9-e5e9-470f-a6ed-bd8f3a8e8022",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4576.399143878762"
+    },
+    {
+      "organization_id": "6c738734-6f00-4bce-838f-c5e49e3de71b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7017.25356654809"
+    },
+    {
+      "organization_id": "6d35c3f3-f79e-4380-861b-e47eae687089",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9018.314415410197"
+    },
+    {
+      "organization_id": "6d544229-b03b-4899-a625-23decb4f6ed4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9240.102134340856"
+    },
+    {
+      "organization_id": "6daa16af-ee4c-4de3-abfc-089323adc452",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11035.4000814739"
+    },
+    {
+      "organization_id": "6db7aa5d-a579-4991-a68c-840705369025",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11122.955386935531"
+    },
+    {
+      "organization_id": "6e95e642-bcdb-4da1-a256-63f5486cad46",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6751.3824157056715"
+    },
+    {
+      "organization_id": "6f337e0e-49a5-4ba1-873b-467859f5e531",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8887.948998610103"
+    },
+    {
+      "organization_id": "6fec8e7c-eb12-4da9-a02a-f5b588ead5c5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8738.338431323298"
+    },
+    {
+      "organization_id": "70704fe5-7f81-40f7-bfc9-6558446ec7d7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10686.3575083864"
+    },
+    {
+      "organization_id": "721d5cfd-cf20-4277-9616-5a89d0aedf9f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "519.0399075183333"
+    },
+    {
+      "organization_id": "7258a1b4-ba84-43a2-bb7b-8c117b79e378",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8597.211861376272"
+    },
+    {
+      "organization_id": "72608abb-4f4d-47c4-97a8-9e77f3010c2e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6873.126144649248"
+    },
+    {
+      "organization_id": "72ae0bc6-cb50-4d27-a448-83ffdde51809",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5483.144480260833"
+    },
+    {
+      "organization_id": "72bf0a5b-e38e-4b85-bd81-8b10ebe79549",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7345.1439627299305"
+    },
+    {
+      "organization_id": "72c9401e-5622-4a6f-a3ea-ff16faf0378c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8131.996047120486"
+    },
+    {
+      "organization_id": "734ecb12-f85a-4db5-9a0f-0a062e62204b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9744.08381401324"
+    },
+    {
+      "organization_id": "73506950-6490-4ca9-9853-9f6c9f1167e3",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6855.3573832475"
+    },
+    {
+      "organization_id": "73852ecd-da11-48c7-abdd-f3770fb22dc7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6896.016355153565"
+    },
+    {
+      "organization_id": "74478805-869a-482c-a656-cf2d6d9eac19",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8205.211561410879"
+    },
+    {
+      "organization_id": "74c19994-5769-4be4-b5c3-0fc6f8e39a22",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7033.960336388495"
+    },
+    {
+      "organization_id": "74d861be-8a42-41ca-8fd3-819faa48eeec",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9326.99761393206"
+    },
+    {
+      "organization_id": "750303e7-1bd3-4b09-98c7-999ca648caad",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9848.315122138889"
+    },
+    {
+      "organization_id": "75ae1f95-5b0d-4ca6-ad04-bf50192f19bc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9499.01678339"
+    },
+    {
+      "organization_id": "768e3adb-fa91-4b09-9991-cbaada564896",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10013.039925349143"
+    },
+    {
+      "organization_id": "76ba1db3-56fa-447f-a6ee-53b85aea0ea1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9509.296168352072"
+    },
+    {
+      "organization_id": "76c56678-ee1e-4095-8cd9-1bc075de29e1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6867.998681573148"
+    },
+    {
+      "organization_id": "770437b1-1649-4d69-b1c1-a3d630825cfd",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3954.14440243316"
+    },
+    {
+      "organization_id": "771c228c-863a-46d7-a214-4b6d6111f1e1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5194.338314920266"
+    },
+    {
+      "organization_id": "77841607-cc92-4473-a9b6-9a72b203473a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10702.356898879225"
+    },
+    {
+      "organization_id": "77a9680a-d63b-4bc1-8561-6a0d1532bd26",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10865.955342101714"
+    },
+    {
+      "organization_id": "77bcb09a-60cf-4aa0-8b3f-aa4c1021f1e0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6007.126535218275"
+    },
+    {
+      "organization_id": "77d5c545-cffb-46fd-9979-5230ca33be56",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10121.254593391817"
+    },
+    {
+      "organization_id": "787336f2-31c3-45c0-be90-fcdb612b9cce",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6292.314566541516"
+    },
+    {
+      "organization_id": "78e52ce1-2b14-4749-8b03-c83e6704c163",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9680.040105672084"
+    },
+    {
+      "organization_id": "79b9e43c-7866-4164-931b-6b7bb5d71164",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7299.058786027627"
+    },
+    {
+      "organization_id": "7ae4f33d-e7a5-4be2-8ed8-63cfc2066c71",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2900.9979509552313"
+    },
+    {
+      "organization_id": "7b47fbd3-d634-4e57-992e-bbf2e26a2379",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6113.315147358368"
+    },
+    {
+      "organization_id": "7b4e7826-783d-4c76-96ea-7f910ff6d51f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5698.058780246273"
+    },
+    {
+      "organization_id": "7c0f277d-5826-4964-a04e-3b7a09f51142",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6181.272372284178"
+    },
+    {
+      "organization_id": "7d40532c-08b0-4a40-b64b-eac55843e35d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9067.297028645984"
+    },
+    {
+      "organization_id": "7d439249-b85c-4b57-9cbb-63bc14150e8c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9107.997522298889"
+    },
+    {
+      "organization_id": "7d5045e4-ec2c-4c63-a493-c9e2b99ce626",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6998.082622142002"
+    },
+    {
+      "organization_id": "7d7ba205-6575-4b01-948c-97e72cd3a423",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10006.254808860753"
+    },
+    {
+      "organization_id": "7d7c7de5-273e-4bff-81cf-a4708b80c201",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "65.95504437047454"
+    },
+    {
+      "organization_id": "7d97ea26-8486-42d1-a032-b667421a738e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10214.167277371493"
+    },
+    {
+      "organization_id": "7dd0ffbe-f2d3-4629-855b-14f2c60bda79",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10117.144113927605"
+    },
+    {
+      "organization_id": "7e7ce1c8-4cb4-42e0-81b1-2ced88d77e39",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5621.101601289618"
+    },
+    {
+      "organization_id": "7f7712d2-02a7-4ab5-b3ec-7c3f09fad3e9",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8800.357154914236"
+    },
+    {
+      "organization_id": "801a7946-0b60-4069-b695-802abd89ccc0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10325.21147042721"
+    },
+    {
+      "organization_id": "808c9d4a-363d-4664-b986-3e1608212236",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2324.0832112236576"
+    },
+    {
+      "organization_id": "80bdca50-6763-48be-80dd-a7b85d2a4e45",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7900.6402218076855"
+    },
+    {
+      "organization_id": "8144cfea-ef7f-4ac7-a39a-9e0c046e51a8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "1591.4005273895023"
+    },
+    {
+      "organization_id": "816d62fa-c88b-4a28-9678-42e8307673b6",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8580.230322428484"
+    },
+    {
+      "organization_id": "81818f10-dc4d-4140-b05b-356403e251d4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9077.23028776522"
+    },
+    {
+      "organization_id": "8199c701-0c91-4533-be13-4840ba012658",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10789.211030372315"
+    },
+    {
+      "organization_id": "8324fcde-bf32-467b-b19d-55b7593379d5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4464.101369625764"
+    },
+    {
+      "organization_id": "84abfc16-e43e-4080-a542-0ea09d161f98",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8555.187608713171"
+    },
+    {
+      "organization_id": "8515ef28-66ca-4399-a81e-d296b1e82361",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5096.381074229178"
+    },
+    {
+      "organization_id": "85c7b1ae-5fb8-4bdf-9ce4-49066cb6b707",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7484.040657484572"
+    },
+    {
+      "organization_id": "86891ae6-211d-40c7-8442-22c04c6da09a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7030.339249303542"
+    },
+    {
+      "organization_id": "86d900cc-654f-456a-b398-96add90c1b27",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10262.230031254177"
+    },
+    {
+      "organization_id": "86f7fe9e-7bca-4bd0-866c-7c9538556445",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8611.29608042926"
+    },
+    {
+      "organization_id": "88157f93-f3d3-463b-a879-8d330c9d0b7b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10486.059975402199"
+    },
+    {
+      "organization_id": "88902630-d78f-4420-bdf5-cf973068253b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4565.083376798484"
+    },
+    {
+      "organization_id": "88efb536-dcf9-4934-858f-8d2c1090c1ed",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6378.101896174132"
+    },
+    {
+      "organization_id": "89e2f24e-d0e5-4564-832b-8efe2ada4014",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8021.102181508935"
+    },
+    {
+      "organization_id": "8b462c71-dbe6-49a2-b8cf-09b6d33bb862",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5427.015797050266"
+    },
+    {
+      "organization_id": "8bdd6141-8ce0-4b6e-b4a9-969b558bb66b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8556.168224562593"
+    },
+    {
+      "organization_id": "8c2da22d-4351-4979-8297-1d3731487dda",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9122.168013445023"
+    },
+    {
+      "organization_id": "8c321065-92e9-4cc0-a986-0a68f375cc84",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8700.314675659212"
+    },
+    {
+      "organization_id": "8c390ce1-155b-4d2a-b1d6-4a5971925f8d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9281.381981630151"
+    },
+    {
+      "organization_id": "8c3cae8e-dcb8-4d2f-82ef-473ac67528f1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10879.144147463356"
+    },
+    {
+      "organization_id": "8c484e6b-3224-49c3-9622-f9b0d22fcef0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7764.186784562917"
+    },
+    {
+      "organization_id": "8d464a27-6087-4611-8f13-14742ccb563b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9344.357879039619"
+    },
+    {
+      "organization_id": "8dbc8d85-3a87-469a-90e6-25de167b0a91",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9402.102346641666"
+    },
+    {
+      "organization_id": "8e7cd61c-5347-4a9e-a53b-39cc5cd87337",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9595.040452156007"
+    },
+    {
+      "organization_id": "8ffd46a8-9c17-49d4-a011-092e22ef101a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7131.400099307465"
+    },
+    {
+      "organization_id": "9098f33c-c8eb-4f44-89ca-5a650d2b14c9",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6861.955887579386"
+    },
+    {
+      "organization_id": "909eee27-6117-4916-90b2-b594de0d29eb",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "359.2966828770255"
+    },
+    {
+      "organization_id": "90ae04ad-e1e0-4c8a-a186-e89f1f7ccdf2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "1415.2292358958218"
+    },
+    {
+      "organization_id": "90e5d346-c6c8-4206-9450-01baa16045b4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8653.168220434918"
+    },
+    {
+      "organization_id": "92713a1d-5bb0-4a3e-9f31-1c5641b3d4a7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3349.08291640728"
+    },
+    {
+      "organization_id": "92f2b1c5-8dd8-4518-b7f4-55876029a794",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5605.271864370637"
+    },
+    {
+      "organization_id": "92f613ed-c95f-45cc-b5c9-64ea7ebb6601",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8244.997427695671"
+    },
+    {
+      "organization_id": "9366a95c-7ac7-4920-9850-b7aa227eceec",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6015.253936635868"
+    },
+    {
+      "organization_id": "9386a7e9-dcf5-4e33-87b3-c15727c10119",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10241.271736791783"
+    },
+    {
+      "organization_id": "946fc504-7ba2-46d7-ae2b-398e0e7e90b8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7422.016262285197"
+    },
+    {
+      "organization_id": "94f8e056-8bf3-421d-bbb6-8f3e613cb17c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5972.645919030775"
+    },
+    {
+      "organization_id": "9531ae73-4116-40a7-89a4-5675878b8bcf",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7443.271492923669"
+    },
+    {
+      "organization_id": "9626f71b-6051-4618-9a99-aae253b5cb38",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10697.424290052997"
+    },
+    {
+      "organization_id": "96733261-6f36-45cb-bd3d-75166f3a6106",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "644.3137286841204"
+    },
+    {
+      "organization_id": "96d17617-4beb-4ff9-8de0-fd7537d1dae4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "380.27102728902776"
+    },
+    {
+      "organization_id": "971de5e3-2018-441f-aaba-9356146f59d8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8542.955381795498"
+    },
+    {
+      "organization_id": "97dc3d2f-89c0-486b-994e-b3478bcb551e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8417.08341417964"
+    },
+    {
+      "organization_id": "9841851f-5126-4c9b-ba82-d525613cfcb7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10398.381291993079"
+    },
+    {
+      "organization_id": "984c5b32-90ad-4b76-8d69-246145ff4e64",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6524.996396081968"
+    },
+    {
+      "organization_id": "9b0b398f-e349-4b9e-9f0a-822c90e98bc0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8419.31455818477"
+    },
+    {
+      "organization_id": "9b58b424-8153-4b03-b65d-353d81f77913",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "362.999785714375"
+    },
+    {
+      "organization_id": "9c0a2b6f-696e-4b33-83c4-799b6936ef96",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6548.1257670940395"
+    },
+    {
+      "organization_id": "9ecb975c-3476-432b-a306-04284377c18c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4563.016908020104"
+    },
+    {
+      "organization_id": "9f73d7c4-e03c-465a-b996-0a7c6fa2399f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7324.399848314248"
+    },
+    {
+      "organization_id": "9f764ed0-78c6-45c6-a918-51df57aba107",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9745.399833906296"
+    },
+    {
+      "organization_id": "9fbad6b0-f532-4eca-9e22-a0d4d2e3a20b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10680.955397478552"
+    },
+    {
+      "organization_id": "9fe162b2-1d41-4aa2-ae82-a5d68c66f14a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10177.015731156493"
+    },
+    {
+      "organization_id": "a09c8668-299f-4b81-9115-17930bcfac99",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4741.31445657824"
+    },
+    {
+      "organization_id": "a0e770f4-68c7-4898-9cf2-12ae43c15500",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6264.058766585625"
+    },
+    {
+      "organization_id": "a1ca9a92-1884-4a68-874d-fdf490774fdb",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10062.08326096633"
+    },
+    {
+      "organization_id": "a2807750-ef20-4b0f-8856-c66b51255d10",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8378.382484809816"
+    },
+    {
+      "organization_id": "a367292b-633e-4962-9f6e-7030c3663355",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2291.2118890724882"
+    },
+    {
+      "organization_id": "a3de80b2-d354-4367-b359-801fc2552495",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7834.273008585752"
+    },
+    {
+      "organization_id": "a59ff5a8-5fe6-42c5-8a4a-1473e8cc8195",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9189.016640826309"
+    },
+    {
+      "organization_id": "a5f29f40-7204-41b9-8ddf-0ad70f5fec69",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7751.058962899861"
+    },
+    {
+      "organization_id": "a79718ce-6f68-471e-9077-cbc9472f4111",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8177.186637944618"
+    },
+    {
+      "organization_id": "a7a03c0f-c47b-41ab-8e24-1c5d78e3d500",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10790.25441808816"
+    },
+    {
+      "organization_id": "a8899e8c-b8a1-40bd-acff-0bf66a6d0d79",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4643.168356364942"
+    },
+    {
+      "organization_id": "a8a49616-ec51-4ba1-92c4-ba04e117219a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8955.229259922256"
+    },
+    {
+      "organization_id": "a90b4a40-68ba-4014-ae6b-00e954c124ca",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5748.186579511806"
+    },
+    {
+      "organization_id": "a9396ad1-945d-404b-a5dd-ccaf3df2cfbf",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10789.382312194237"
+    },
+    {
+      "organization_id": "a9a58338-7eb4-42dc-956d-56701c4afeb1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10727.425015640683"
+    },
+    {
+      "organization_id": "aa2c7aaf-062e-41e2-9701-beaa00c2980c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9684.424665467825"
+    },
+    {
+      "organization_id": "aa50fecc-cb3a-4632-9313-3a85948b667e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9313.125577619503"
+    },
+    {
+      "organization_id": "ac790850-2e9e-4cb4-9e04-69e0786f1a04",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7547.253649390371"
+    },
+    {
+      "organization_id": "ac8fa100-91ef-448b-aa46-d1fd980c5e32",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9139.424221943287"
+    },
+    {
+      "organization_id": "ade21b30-e331-4fe4-932a-8b9769b03fac",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9470.40002004684"
+    },
+    {
+      "organization_id": "af615897-3afc-4b8d-8e1b-6614033f25f3",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10419.29731645691"
+    },
+    {
+      "organization_id": "af91f8e2-afa3-46a7-a9a5-3ea1dba22ef6",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9442.998094066921"
+    },
+    {
+      "organization_id": "afbdfe49-bdeb-4624-a272-a496f16cda53",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7563.296254652836"
+    },
+    {
+      "organization_id": "afebdef2-48cb-421b-8a27-333218b6bbf8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3108.424326779398"
+    },
+    {
+      "organization_id": "aff8e658-2621-476e-9679-3240f43701e4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10794.339328791992"
+    },
+    {
+      "organization_id": "b04fb4de-2b06-43e6-a76c-3ac6996dff25",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5862.124954347489"
+    },
+    {
+      "organization_id": "b06d4f82-7ff0-4a89-a92b-8f8eddab378d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10067.21137509845"
+    },
+    {
+      "organization_id": "b08070db-bf44-4ca9-8010-ece0bde79ad0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5153.001059180613"
+    },
+    {
+      "organization_id": "b0da34bb-601e-47c2-9278-4bebcfb6cd33",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10478.295991724768"
+    },
+    {
+      "organization_id": "b142c893-bbb2-4f8a-b969-f29ed39e2758",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9788.357376290081"
+    },
+    {
+      "organization_id": "b1bfcfa9-472e-4aa9-a9b2-1b71facca6d6",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10869.821883138577"
+    },
+    {
+      "organization_id": "b2a80243-1d91-49f3-bdee-a10001658cc3",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7993.29618235816"
+    },
+    {
+      "organization_id": "b2da8e71-c4fe-4285-8f6f-32dc61d1a181",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10098.10214192904"
+    },
+    {
+      "organization_id": "b3073fb8-89a1-4918-88e0-af0c05a16b00",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5826.339596411875"
+    },
+    {
+      "organization_id": "b4466ecb-6756-4ea4-9bea-89c3c1f65365",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9679.186324321887"
+    },
+    {
+      "organization_id": "b48a42c0-8b65-4512-a03b-bbcefaad17c2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5220.357278092778"
+    },
+    {
+      "organization_id": "b4be28bb-24e2-4b16-8472-6b52aeef3a69",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3296.082830302859"
+    },
+    {
+      "organization_id": "b4dd6cbd-02ef-4168-a204-90c179e43984",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7568.6457238133335"
+    },
+    {
+      "organization_id": "b50554c8-0e9e-4220-83b3-cb927cd14861",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10703.381903876749"
+    },
+    {
+      "organization_id": "b639a08a-654a-4673-998b-1752088a7857",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10243.338773372327"
+    },
+    {
+      "organization_id": "b71c3391-174c-4539-a054-218c99a171d1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2034.356733080683"
+    },
+    {
+      "organization_id": "b7f829d2-9a8b-4878-804a-d1f33ee0c3cb",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9896.210409394536"
+    },
+    {
+      "organization_id": "b8449164-48ee-484a-827b-01b742dbdfa7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7149.016632050752"
+    },
+    {
+      "organization_id": "b854ad01-6485-4046-b1e2-78a0d7e5f3b0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3826.0828776561575"
+    },
+    {
+      "organization_id": "b8d29398-4a1f-44a7-91f6-07f7f5a66688",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9673.271752306007"
+    },
+    {
+      "organization_id": "b902f3b9-efe4-4847-9469-558efb3031fc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9276.168176484005"
+    },
+    {
+      "organization_id": "b9346bce-89d9-458f-9b27-0a4df884f1f6",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6286.272692388866"
+    },
+    {
+      "organization_id": "b98b0dc1-f0f9-4c53-abc6-f01e8218d663",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7247.381893621319"
+    },
+    {
+      "organization_id": "b9a58221-fe58-4e81-a16e-7c2dab43ec5d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9432.35725854316"
+    },
+    {
+      "organization_id": "b9f6bd4b-503a-4ff1-9cd8-de1589d88153",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7968.102247748102"
+    },
+    {
+      "organization_id": "ba2fb59c-45b3-47b4-ac49-1d558a4f5492",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10795.058979782141"
+    },
+    {
+      "organization_id": "bb65d0e2-0fa8-4fbc-95a0-d6d2a0228d8b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10761.143857852407"
+    },
+    {
+      "organization_id": "bc88e0c0-952e-4fd6-b0af-e174095c28d1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2208.041368810162"
+    },
+    {
+      "organization_id": "bca34409-1fc7-405d-ac84-4c732211f125",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8666.228957615602"
+    },
+    {
+      "organization_id": "bdd6f96f-aff8-495d-be57-30f3eb385e06",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10131.210785546193"
+    },
+    {
+      "organization_id": "bdee7253-b762-4aca-a616-2d4dd64155bc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10192.357369809815"
+    },
+    {
+      "organization_id": "be6c5217-b099-48dc-b51d-7a3462df46ef",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6123.8226511308685"
+    },
+    {
+      "organization_id": "bea2dbfd-121f-44b7-b3f2-cc3772de1676",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "275.3567664536227"
+    },
+    {
+      "organization_id": "bec6c866-b729-4edb-9364-a333b8af1a40",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9402.254869338009"
+    },
+    {
+      "organization_id": "bf0dd9e4-06b8-445c-a164-7d4d96ab3e75",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10286.016653551551"
+    },
+    {
+      "organization_id": "c12f2dad-b70d-40cc-a1d8-3e36436138ad",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6952.295941471551"
+    },
+    {
+      "organization_id": "c1de0341-d27f-453d-b672-0e0321e12c88",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5236.271820045301"
+    },
+    {
+      "organization_id": "c21be345-8dd6-45b5-9fcc-084419e7e9a6",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5745.211153857882"
+    },
+    {
+      "organization_id": "c2cead30-dc43-4133-8d9f-2599e831b721",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5098.211665079155"
+    },
+    {
+      "organization_id": "c3506b78-9e41-4f6a-b536-64c7392d863a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "1675.211491458125"
+    },
+    {
+      "organization_id": "c374770b-c0ec-4d19-ac9c-1bd4d18a32f7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9590.35792482729"
+    },
+    {
+      "organization_id": "c397b6d7-a098-4f84-9ab7-157921c8a45b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9789.296525237638"
+    },
+    {
+      "organization_id": "c3db2a4c-ed41-4fd8-a919-0793219f89ab",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8367.998252266863"
+    },
+    {
+      "organization_id": "c3e9e046-ff62-4a8a-8292-521b14e687c9",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7857.424359939803"
+    },
+    {
+      "organization_id": "c41d0263-0c0e-43c0-8d9e-70749f354a26",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10001.016404544329"
+    },
+    {
+      "organization_id": "c45418a0-9000-4131-b581-d2ea745245a8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6365.315935172488"
+    },
+    {
+      "organization_id": "c4d58539-1777-4f41-9448-a1b7e01a8cc1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7912.125157645185"
+    },
+    {
+      "organization_id": "c4f69f09-6b71-4930-b420-4318d027bef8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10514.998104006712"
+    },
+    {
+      "organization_id": "c58dc65b-5eef-4924-a017-847ba09c1a46",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10317.168857507431"
+    },
+    {
+      "organization_id": "c76914db-af0d-46a9-9142-680e00fbfed1",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9550.382714196656"
+    },
+    {
+      "organization_id": "c814a998-69a3-4695-a788-cd04746a0f83",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5242.169747522349"
+    },
+    {
+      "organization_id": "c89b03c3-3e3a-41dd-87f5-d4fd6181fb54",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7272.295723974433"
+    },
+    {
+      "organization_id": "c89d4552-76a8-4864-831c-caaebebe040d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6436.424597170463"
+    },
+    {
+      "organization_id": "c9e472c6-732d-44c4-a16d-bf4bdd4ce6a8",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6811.128992235359"
+    },
+    {
+      "organization_id": "ca1a3a4b-627a-4aef-aa48-c29e4415ef8b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8352.339719170324"
+    },
+    {
+      "organization_id": "ca994a50-c467-4851-88c2-4c4ed601da74",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4535.059578635393"
+    },
+    {
+      "organization_id": "cb2c57ce-f2ae-43c6-b820-026aa718eef2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8832.314414603854"
+    },
+    {
+      "organization_id": "cc470618-ea01-49c1-93bd-c50b62472300",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9626.082746178588"
+    },
+    {
+      "organization_id": "ccabf5b5-fa2d-4839-ab62-c1d211ec6b80",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "586.399639617662"
+    },
+    {
+      "organization_id": "cd8d0c53-340a-4e4b-9b4f-dda6b02ec794",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9059.997442402813"
+    },
+    {
+      "organization_id": "ce27ee45-a585-4019-9d97-3b3b4ea9db2a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8521.357060619745"
+    },
+    {
+      "organization_id": "cf83d796-2be6-4aad-ba28-2f8f555350c7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7825.382524952257"
+    },
+    {
+      "organization_id": "cf866a06-6885-4a3a-9bcf-50f07a13dc4d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9933.187033531261"
+    },
+    {
+      "organization_id": "d095e88f-533b-48f3-bbac-b25f07dc5d4c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9298.253834953426"
+    },
+    {
+      "organization_id": "d0b5738d-c2cf-4195-850b-29d2fc7c0a1f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6153.42457337809"
+    },
+    {
+      "organization_id": "d0daf053-7720-420e-b38f-0ae3174b15ff",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6127.168464154132"
+    },
+    {
+      "organization_id": "d1ca2f6f-5873-4dfe-a8e9-cf7de00f9043",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4019.400229503565"
+    },
+    {
+      "organization_id": "d2794ea3-e191-4d9e-85ab-47a1a9daaeab",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6496.3571915827315"
+    },
+    {
+      "organization_id": "d2b14760-4655-402b-8d8a-4422daa18df9",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10397.272008292917"
+    },
+    {
+      "organization_id": "d2f31907-07be-4bf8-b870-2fb19b4f74f5",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8737.101332284004"
+    },
+    {
+      "organization_id": "d317c831-e42f-4000-9d67-6c6a0511face",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7380.3383582646065"
+    },
+    {
+      "organization_id": "d4ccd504-590b-466e-a7ef-d676b7b21958",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5996.998840645174"
+    },
+    {
+      "organization_id": "d53c9ac6-2ba0-4f9d-99ef-6f9a87f6c073",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9519.996289574907"
+    },
+    {
+      "organization_id": "d6c1e6a7-ff23-46aa-ab29-d34c3d86c618",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11223.31463456985"
+    },
+    {
+      "organization_id": "d6e66fad-f24b-41f1-bc88-a8dfca271e67",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9833.955244474351"
+    },
+    {
+      "organization_id": "d76e1a5b-c443-4912-aaa4-bd61b61067f7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "2491.0589416996413"
+    },
+    {
+      "organization_id": "d7e0cf26-28d0-4093-b3b5-bbc94809e51c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8533.058723609422"
+    },
+    {
+      "organization_id": "d7fd25a6-5f97-44d8-9c18-88d7807129e0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10009.124887095197"
+    },
+    {
+      "organization_id": "d86738c9-aff4-4004-8e53-f01f187c802c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8661.955564203437"
+    },
+    {
+      "organization_id": "d8fc11f3-e8dc-42e4-895a-2769ad17fd8e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9822.955403450718"
+    },
+    {
+      "organization_id": "d97d8a97-c966-4b96-af77-ab3bd66f65bf",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4744.059912533773"
+    },
+    {
+      "organization_id": "d9d6cd51-60d8-4bac-8d4d-a899d499cfa4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6876.338674307685"
+    },
+    {
+      "organization_id": "da0c349e-f922-4fed-bdbc-30a6c81ceb29",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4046.2535467195253"
+    },
+    {
+      "organization_id": "db0b86ba-79d8-4059-96c8-c9134e7f8793",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9837.357867740486"
+    },
+    {
+      "organization_id": "db125be0-c957-4513-bb2e-5520820a4c42",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9750.997982008286"
+    },
+    {
+      "organization_id": "dc01a83c-0692-4db8-892c-098eef743fc0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6478.254053122511"
+    },
+    {
+      "organization_id": "df611709-28f1-4894-bc40-ecffd6631039",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8415.863693922269"
+    },
+    {
+      "organization_id": "e0e7ea89-28d2-43a7-a0a5-6a9940ff9b40",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8688.29658459985"
+    },
+    {
+      "organization_id": "e1575488-c822-4d5c-9bdd-7dfac5c6403b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8523.821563715961"
+    },
+    {
+      "organization_id": "e2237f3a-241b-4cee-9bb1-23bf55c9a776",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9956.996696530336"
+    },
+    {
+      "organization_id": "e22c1879-65cb-488e-8c49-459cdfc6e90c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8721.083449631968"
+    },
+    {
+      "organization_id": "e29f0ed5-1bfc-4090-a37b-a04d9bcc9648",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9920.041271227523"
+    },
+    {
+      "organization_id": "e398c092-c9bb-4d43-960f-5347b639b39c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8813.271742351666"
+    },
+    {
+      "organization_id": "e514f19f-5ad5-4822-ae03-14bdc8f8a7fc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4986.000273841574"
+    },
+    {
+      "organization_id": "e56719c3-d26f-453a-ac06-95ce3545e75e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3824.2965190481946"
+    },
+    {
+      "organization_id": "e5f93153-b354-49c1-a43f-163c35b94a78",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8276.016858632292"
+    },
+    {
+      "organization_id": "e71c8da7-611d-44eb-9303-5796aa9dfcdd",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9766.25354494368"
+    },
+    {
+      "organization_id": "e7ac701d-385b-4813-a1f8-aed2a16fe8d7",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9071.229072212765"
+    },
+    {
+      "organization_id": "e8c90a3f-e8f1-4d0d-889d-cdd005694edd",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6900.955326696551"
+    },
+    {
+      "organization_id": "e9ab1434-e7fa-45f6-a93b-664b5072418a",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "3254.254743044259"
+    },
+    {
+      "organization_id": "e9c30a59-b373-42d1-bfe8-f7ccbc2ca2fb",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9106.228926292904"
+    },
+    {
+      "organization_id": "e9c3b2f7-9561-4e50-91d1-0acaf102d984",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7912.35759062066"
+    },
+    {
+      "organization_id": "e9d04021-29cc-4f6f-b817-8c0ad0a4432c",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4211.423617866331"
+    },
+    {
+      "organization_id": "eb6e0f7a-679a-4a5b-9a12-c6fdee450bbd",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "736.3996947892824"
+    },
+    {
+      "organization_id": "eb70f58e-88b0-4120-ba36-c1e6a6978e08",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5339.016336061597"
+    },
+    {
+      "organization_id": "ebf8f599-909d-48c8-bdc8-be471993acb3",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5078.2108367154515"
+    },
+    {
+      "organization_id": "ec4c2a5d-5a60-4a7d-8ac8-9787f8b76893",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9073.144088369803"
+    },
+    {
+      "organization_id": "ed09245d-f7bc-46c5-bb03-94c53cd7b667",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9611.424873400938"
+    },
+    {
+      "organization_id": "ededb99a-e8de-4199-837c-672d380039d4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4005.101010276007"
+    },
+    {
+      "organization_id": "ef49f27c-9221-4503-b350-6a24ad0bcd0e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9311.424389702095"
+    },
+    {
+      "organization_id": "efb14fba-6433-4bb8-b6d5-191d84055b87",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "259.1252500878009"
+    },
+    {
+      "organization_id": "eff8d5f8-0b7e-47df-a5ba-ab9f1778e9bc",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5362.25361727691"
+    },
+    {
+      "organization_id": "f099c84f-93da-408f-9339-caf199731d33",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "11342.10106053669"
+    },
+    {
+      "organization_id": "f10d3974-4570-4c32-b8db-f6a5fd55990f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "977.1689494341551"
+    },
+    {
+      "organization_id": "f2238b1b-a80d-4af4-96fa-6beee90aeac0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8846.997629455323"
+    },
+    {
+      "organization_id": "f22b617d-3b25-464b-9852-91b75e06df7f",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "10289.21113052257"
+    },
+    {
+      "organization_id": "f232e4ca-3bea-4fab-95ae-796ee3c49806",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6894.187005578634"
+    },
+    {
+      "organization_id": "f23c906f-6a10-4a80-95ae-e32f3409fb60",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9859.083581496956"
+    },
+    {
+      "organization_id": "f364f001-e54c-4531-b787-e419d1dfb1cf",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7041.10192035647"
+    },
+    {
+      "organization_id": "f3acedce-c7a8-4ebe-8cd9-720a88793f6b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "9065.424598345891"
+    },
+    {
+      "organization_id": "f47cdc2c-b944-48b9-a213-caef6f328909",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6435.14413575272"
+    },
+    {
+      "organization_id": "f4aa8138-083e-4a2e-aa4e-5e22ab8d0047",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8989.381102083044"
+    },
+    {
+      "organization_id": "f694ad18-1f56-4b3e-a6c7-8d471f47cbc4",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8519.272593990845"
+    },
+    {
+      "organization_id": "f882f73f-1c4b-4a7a-b28c-d7583e4ffaec",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4920.058794511262"
+    },
+    {
+      "organization_id": "f8bb6e02-a2c5-4688-9eb4-31941b1eb78d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "1636.1261546186458"
+    },
+    {
+      "organization_id": "fa07565e-d147-42bc-b743-622e31b51499",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8979.954341115324"
+    },
+    {
+      "organization_id": "fa50c26f-17a3-4b7b-932b-63e27df2170e",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8218.399501717638"
+    },
+    {
+      "organization_id": "faed9e3d-5b1e-44dc-91ff-bcced0bee874",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5850.101572992685"
+    },
+    {
+      "organization_id": "fb0d633c-a0a4-4bdb-923d-d95c021e37c0",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "6127.185820106748"
+    },
+    {
+      "organization_id": "fb4ec661-2e74-4598-90a7-7b712d93a264",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "4606.2545595389465"
+    },
+    {
+      "organization_id": "fc229e96-1364-4433-8790-39ca0fe931af",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7958.9549961671755"
+    },
+    {
+      "organization_id": "fd84dd35-24f8-4eca-b74e-a969919f1954",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7811.229701485776"
+    },
+    {
+      "organization_id": "fe63e33b-758f-4785-b2b3-a92a68461a8b",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5685.127250022917"
+    },
+    {
+      "organization_id": "fe768b66-0736-4eb8-af33-33eb005698d2",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "8977.168903294294"
+    },
+    {
+      "organization_id": "ff294586-f5e6-44f7-8876-7153d66d529d",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "7013.187295174722"
+    },
+    {
+      "organization_id": "ffae199f-e01f-450c-9435-96f560322005",
+      "column": "domain_age_days",
+      "reason": "Fractional count/day value: omitted from derived scaling",
+      "source_value": "5449.295245896563"
+    }
+  ],
+  "notes": [
+    "All source rows and columns retained.",
+    "No missing values filled with averages or zeros.",
+    "Existing scores and lenses not recalculated.",
+    "Existing technology flags retained; no duplicate flags generated.",
+    "Scaled columns are optional; do not automatically select both a source feature and its scaled version for similarity.",
+    "Scaling parameters use available valid values separately for each feature, not one common complete-case population.",
+    "Source uncertainties remain unresolved pending D2 clarification."
+  ]
+}
