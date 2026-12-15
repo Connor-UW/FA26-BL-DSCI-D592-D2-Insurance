@@ -1,3 +1,7 @@
+# Integrated D2 workspace — Stage 4
+
+For the combined project, run `scripts/4_D2_Portfolio_Analysis.ipynb` from the project root or `scripts/`. The input is `cleanup_outputs/full_prepared_reduced.csv`; the output is `outputs/portfolio_research/`. Install dependencies from the project root with `python -m pip install -r scripts/requirements.txt`. From this portfolio folder, run the bundled tests with `python -m pytest -q`. The original standalone instructions and original-input findings are retained below for reference.
+
 # D2 Portfolio Intelligence
 
 ## About the project
